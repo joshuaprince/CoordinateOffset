@@ -3,6 +3,12 @@ WARNING: This changelog is automatically parsed by various Gradle release tasks.
 
 Do not add hard newlines, GitHub markdown renders them as newlines.
 
+# v6.2.1
+*Supported Minecraft servers: Paper 26.1.2-26.3*
+
+- Fix Distant Horizons Support plugin compatibility for DH 3.3/DHS 0.15 dev build/Minecraft 26.3
+  - DHS plugin has no official release supporting DH 3.3 yet; dev builds up to commit `a2e71c1e` (protocol version 16) are confirmed compatible.
+
 # v6.2.0
 *Supported Minecraft servers: Paper 26.1.2-26.3*
 

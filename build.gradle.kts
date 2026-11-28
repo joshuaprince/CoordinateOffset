@@ -12,7 +12,7 @@ allprojects {
     }
 
     group = "com.jtprince.coordinateoffset"
-    version = "6.2.0"
+    version = "6.2.1"
 }
 
 subprojects {
