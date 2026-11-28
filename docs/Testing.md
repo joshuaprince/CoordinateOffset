@@ -159,6 +159,8 @@ Forced Offset Change Tests
 Distant Horizons Tests
 ----------------------
 Install the Distant Horizons Support plugin on the server and the Distant Horizons mod on the client.
+Select compatible versions using the [Distant Horizons protocol reference](DistantHorizons.md#version-reference).
+
 * Verify that no warnings are printed in the console when a player with the mod installed logs in.
 * Verify that a few seconds after logging in, LOD data begins to load when an offset is applied.
 * Move into the LOD chunks and verify that the data matches up with real chunks correctly.

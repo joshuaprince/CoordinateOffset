@@ -40,6 +40,9 @@ guides online for how to attach a debugger to the running Minecraft server and p
 
 PacketEvents should provide backwards compatibility for most changes, but if needed, use version checks. 
 
+For Distant Horizons plugin payloads, consult the [protocol reference](DistantHorizons.md) for client/plugin version
+compatibility, message IDs, and upstream protocol changes before updating the offsetter. (Note: Distant Horizons compatibility is not a release blocker; it can wait until later if the mod or plugin is not yet updated.)
+
 Step 2: Add New Packets
 -----------------------
 New protocol versions likely added some new packet types. It is critical that every packet containing an absolute

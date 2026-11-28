@@ -15,6 +15,10 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Translates DHSupport plugin payloads. See {@code docs/DistantHorizons.md} in the repository root for protocol
+ * history, version compatibility, and upstream source references.
+ */
 @NullMarked
 public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.PluginOffsetter {
     /* Channel name changed in Distant Horizons 3.0 (DHSupport 0.13, Minecraft 26.1 timeframe). */
@@ -24,7 +28,7 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
 
     /* DHS protocol version is defined in DHS plugin PluginMessageHandler class  */
     private static final short SUPPORTED_PROTOCOL_VERSION_MIN = 11;
-    private static final short SUPPORTED_PROTOCOL_VERSION_MAX = 15;
+    private static final short SUPPORTED_PROTOCOL_VERSION_MAX = 16;
 
     private enum DhPluginMessageType {
         REMOTE_PLAYER_CONFIG,
@@ -106,7 +110,8 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
             }
 
             if (messageTypeId == DhPluginMessageType.REMOTE_PLAYER_CONFIG.getMessageId(protocolVersion)) {
-                boolean distantGenerationEnabled = data.readBoolean();
+                // Type varies by protocol version
+                Object generationSetting = readGenerationSetting(data, protocolVersion);
                 int renderDistance = data.readInt();
 
                 int borderCenterX, borderCenterZ, borderRadius;
@@ -135,8 +140,8 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
 
                 if (CoordinateOffsetCore.get().isDebugEnabled()) {
                     CoordinateOffsetCore.get().getLogger().info(String.format("Outgoing Distant Horizons config message: " +
-                            "distantGenerationEnabled=%b, renderDistance=%d, borderCenterX=%d, borderCenterZ=%d, borderRadius=%d",
-                        distantGenerationEnabled, renderDistance, borderCenterX, borderCenterZ, borderRadius));
+                            "generationSetting=%s, renderDistance=%d, borderCenterX=%d, borderCenterZ=%d, borderRadius=%d",
+                        generationSetting, renderDistance, borderCenterX, borderCenterZ, borderRadius));
                 }
             }
 
@@ -218,7 +223,7 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
 
             if (messageTypeId == DhPluginMessageType.REMOTE_PLAYER_CONFIG.getMessageId(protocolVersion)
                     && CoordinateOffsetCore.get().isDebugEnabled()) {
-                printConfig(data, true);
+                printConfig(data, protocolVersion, true);
             }
 
             if (messageTypeId == DhPluginMessageType.FULL_DATA_SOURCE_REQUEST.getMessageId(protocolVersion)) {
@@ -357,8 +362,16 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
         playerWarningCache.remove(user.getUUID());
     }
 
-    static void printConfig(ByteBuf data, boolean isIncoming) {
-        boolean distantGenerationEnabled = data.readBoolean();
+    private static Object readGenerationSetting(ByteBuf data, int protocolVersion) {
+        // Box Boolean or Byte so logs preserve the pre-16 boolean or the raw generator-plan byte in 16+.
+        if (protocolVersion < 16) {
+            return data.readBoolean();
+        }
+        return data.readByte();
+    }
+
+    static void printConfig(ByteBuf data, int protocolVersion, boolean isIncoming) {
+        Object generationSetting = readGenerationSetting(data, protocolVersion);
         int renderDistance = data.readInt();
         int borderCenterX = data.readInt();
         int borderCenterZ = data.readInt();
@@ -372,7 +385,7 @@ public class PluginOffsetterDistantHorizons implements OffsetterPluginMessage.Pl
         int maxDataTransferSpeed = data.readInt();
 
         CoordinateOffsetCore.get().getLogger().info(String.format((isIncoming ? "Incoming" : "Outgoing") + " config message from Distant Horizons: " +
-                "distantGenerationEnabled=%b, renderDistance=%d, borderCenterX=%d, borderCenterZ=%d, borderRadius=%d, fullDataRequestConcurrencyLimit=%d, realTimeUpdatesEnabled=%b, realTimeUpdateRadius=%d, loginDataSyncEnabled=%b, loginDataSyncRadius=%d, loginDataSyncRcLimit=%d, maxDataTransferSpeed=%d",
-            distantGenerationEnabled, renderDistance, borderCenterX, borderCenterZ, borderRadius, fullDataRequestConcurrencyLimit, realTimeUpdatesEnabled, realTimeUpdateRadius, loginDataSyncEnabled, loginDataSyncRadius, loginDataSyncRcLimit, maxDataTransferSpeed));
+                "generationSetting=%s, renderDistance=%d, borderCenterX=%d, borderCenterZ=%d, borderRadius=%d, fullDataRequestConcurrencyLimit=%d, realTimeUpdatesEnabled=%b, realTimeUpdateRadius=%d, loginDataSyncEnabled=%b, loginDataSyncRadius=%d, loginDataSyncRcLimit=%d, maxDataTransferSpeed=%d",
+            generationSetting, renderDistance, borderCenterX, borderCenterZ, borderRadius, fullDataRequestConcurrencyLimit, realTimeUpdatesEnabled, realTimeUpdateRadius, loginDataSyncEnabled, loginDataSyncRadius, loginDataSyncRcLimit, maxDataTransferSpeed));
     }
 }
