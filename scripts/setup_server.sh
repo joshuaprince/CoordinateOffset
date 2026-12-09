@@ -3,7 +3,7 @@ set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
   echo "Usage: $0 <version> [<packetevents version>]"
-  echo "Example: $0 1.21.11 2.11.0"
+  echo "Example: $0 26.4 2.15.0"
   exit 1
 fi
 

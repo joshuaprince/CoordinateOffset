@@ -80,7 +80,8 @@ public abstract class PacketOffsetter<T extends PacketWrapper<T>> {
             return new LinearPositionPath(apply(linearPositionPath.getEndPosition(), offset));
         } else if (path instanceof SteppedPositionPath steppedPositionPath) {
             return new SteppedPositionPath(steppedPositionPath.getSteps().stream().map(step ->
-                    new SteppedPositionPath.Step(apply(step.position(), offset), step.tickOffset())).toList());
+                    new SteppedPositionPath.Step(apply(step.position(), offset), step.tickOffset())).toList(),
+                    steppedPositionPath.isStartImmediately());
         } else {
             throw new IllegalArgumentException("Unsupported PositionPath type: " + path.getClass().getName());
         }

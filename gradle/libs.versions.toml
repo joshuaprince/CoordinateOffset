@@ -1,7 +1,7 @@
 [versions]
 adventure = "5.2.0"
 configlib = "4.8.1"
-packetevents = "2.14.0-SNAPSHOT"
+packetevents = "2.15.1-SNAPSHOT"
 paper-api = "26.1.2.build.+"
 paper-apiversion = "26.1.2"
 
