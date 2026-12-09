@@ -84,6 +84,7 @@ public class OffsetterRegistry {
             new OffsetterServerSpawnPainting(),
             new OffsetterServerSpawnPlayer(),
             new OffsetterServerSpawnPosition(),
+            new OffsetterServerSystemChatMessage(),
             new OffsetterServerUnloadChunk(),
             new OffsetterServerUpdateViewPosition(),
             new OffsetterServerVehicleMove(),
