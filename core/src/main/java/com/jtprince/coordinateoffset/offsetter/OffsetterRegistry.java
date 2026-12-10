@@ -34,6 +34,7 @@ public class OffsetterRegistry {
             new OffsetterClientPlayerBlockPlacement(),
             new OffsetterClientPlayerDigging(),
             new OffsetterClientPlayerPosition(),
+            new OffsetterClientQueryBlockNBT(),
             new OffsetterClientSetStructureBlock(),
             new OffsetterClientSetTestBlock(),
             new OffsetterClientTeleportConfirm(),
@@ -49,7 +50,9 @@ public class OffsetterRegistry {
             new OffsetterServerBlockBreakAnimation(),
             new OffsetterServerBlockChange(),
             new OffsetterServerBlockEntityData(),
+            new OffsetterServerChunkBiomes(),
             new OffsetterServerChunkData(),
+            new OffsetterServerDamageEvent(),
             // Start debug packets - completely disabled by default
             new OffsetterServerDebugBlockValue(),
             new OffsetterServerDebugChunkValue(),
