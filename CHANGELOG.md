@@ -3,6 +3,13 @@ WARNING: This changelog is automatically parsed by various Gradle release tasks.
 
 Do not add hard newlines, GitHub markdown renders them as newlines.
 
+# v6.2.2
+*Supported Minecraft servers: Paper 26.1.2-26.4*
+
+- Support 26.4 (requires PacketEvents 2.15.1+)
+- Fix `/fillbiome` command not showing biome updates immediately to players with an offset
+- Fix vanilla spawn protection warning message displaying incorrect coordinates
+
 # v6.2.1
 *Supported Minecraft servers: Paper 26.1.2-26.3*
 
